@@ -1,0 +1,43 @@
+# OS и редактор
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Временные файлы и артефакты сборки
+*.tmp
+*.bak
+
+# Собранные материалы для печати/пересылки пересобираются командой:
+# python3 tools/build_materials.py <game-slug>
+# Если захочется хранить готовые PDF прямо в Git, просто закомментируйте 3 строки ниже.
+games/*/dist/*
+!games/*/dist/.gitkeep
+!games/*/dist/README.md
+
+# Задел на будущие папки утверждённых карт (universes/*/maps/):
+# игнорируем только пересобираемые выгрузки (PDF, HTML-листы, слои -players/-gm/-rendered, dist/),
+# не трогая исходные арты (*-base.*, отдельные картинки) и навигаторы index.html.
+universes/*/maps/**/*.pdf
+universes/*/maps/**/*.html
+!universes/*/maps/**/index.html
+universes/*/maps/**/*-players.png
+universes/*/maps/**/*-gm.png
+universes/*/maps/**/*-rendered.png
+universes/*/maps/dist/*
+!universes/*/maps/dist/.gitkeep
+!universes/*/maps/dist/README.md
+
+# Временные калибровочные сетки (render_map.py --grid) и явно сборочные рендеры
+*-grid.png
+*-rendered.png
+*-rendered.pdf
+*-rendered.html
+
+# Факты об игроках лежат в отдельном приватном репозитории (см. AGENTS.md, раздел 3.5)
+/players/

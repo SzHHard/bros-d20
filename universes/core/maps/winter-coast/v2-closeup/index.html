@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Черноморозье и окрестности v2 (крупный масштаб с улицами) — карта игры 2026–2027</title>
+<style>
+  :root {
+    --bg: #171d24;
+    --panel: #202832;
+    --card: #faf7f0;
+    --ink: #1a2835;
+    --accent: #1e4b6e;
+    --crimson: #9c261d;
+    --teal: #0f5e6e;
+    --gold: #c99738;
+    --border: rgba(255,255,255,0.11);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: #eef2f5;
+    font-family: "PT Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.48;
+  }
+  header {
+    padding: 18px 28px 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 14px;
+  }
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+  h1 {
+    font-family: "PT Serif", Georgia, serif;
+    font-size: 26px;
+    font-weight: 700;
+  }
+  .subtitle {
+    color: #a9b6c2;
+    font-size: 13.5px;
+    margin-top: 4px;
+    max-width: 780px;
+  }
+  .header-right { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .v1-link {
+    text-decoration: none;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 7px 12px;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.08);
+    color: #f4d284;
+    border: 1px solid rgba(244,210,132,0.35);
+  }
+  .v1-link:hover { background: rgba(255,255,255,0.16); }
+  .keys {
+    font-size: 12px;
+    color: #9fb0be;
+    background: rgba(255,255,255,0.05);
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+  }
+  kbd {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 11px;
+  }
+  main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 370px;
+    gap: 18px;
+    padding: 18px 28px 28px;
+    align-items: start;
+  }
+  @media (max-width: 1140px) { main { grid-template-columns: 1fr; } }
+  .viewer-box {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tab {
+    border: 1px solid rgba(255,255,255,0.16);
+    background: rgba(255,255,255,0.05);
+    color: #dce5ec;
+    padding: 7px 13px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .tab:hover { background: rgba(255,255,255,0.11); }
+  .tab.active[data-mode="players"] { background: #1e4b6e; border-color: #4f86b0; color: #fff; }
+  .tab.active[data-mode="gm"] { background: #9c261d; border-color: #d6675e; color: #fff; }
+  .tab.active[data-mode="ref"] { background: #0f5e6e; border-color: #48a7ba; color: #fff; }
+  .tab.active[data-mode="blueprint"] { background: #4a5966; border-color: #889aa8; color: #fff; }
+
+  .zoom-bar { display: flex; align-items: center; gap: 6px; }
+  .zbtn {
+    border: 1px solid rgba(255,255,255,0.16);
+    background: rgba(255,255,255,0.06);
+    color: #eef2f5;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .zbtn:hover { background: rgba(255,255,255,0.14); }
+  .zbtn-gold { background: var(--gold); color: #19140c; border-color: var(--gold); }
+
+  .stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1600 / 1131;
+    background: #ede8dc;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: grab;
+    border: 1px solid rgba(255,255,255,0.12);
+    user-select: none;
+  }
+  .stage.dragging { cursor: grabbing; }
+  .stage img { width: 100%; height: 100%; object-fit: contain; transform-origin: center center; display: block; pointer-events: none; }
+  .actions { margin-top: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+  .caption { font-size: 13px; color: #b7c4cf; }
+  .caption strong { color: #f1c66a; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .link-btn {
+    text-decoration: none;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 7px 12px;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.08);
+    color: #eef2f5;
+    border: 1px solid rgba(255,255,255,0.18);
+  }
+  .link-btn.primary { background: var(--gold); color: #1a140b; border-color: var(--gold); }
+
+  .side {
+    background: var(--card);
+    color: var(--ink);
+    border-radius: 12px;
+    padding: 18px 18px 20px;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.28);
+  }
+  .side h2 {
+    font-family: "PT Serif", Georgia, serif;
+    font-size: 18px;
+    margin-bottom: 8px;
+    border-bottom: 1.5px solid #d7cfc0;
+    padding-bottom: 6px;
+  }
+  .side h3 {
+    font-family: "PT Serif", Georgia, serif;
+    font-size: 14.5px;
+    margin: 14px 0 6px;
+    color: var(--accent);
+  }
+  .side p { font-size: 13px; color: #364552; margin-bottom: 8px; }
+  .kept-pill {
+    display: inline-block;
+    background: #e6f2e8;
+    color: #1f5c2d;
+    border: 1px solid #9cc7a5;
+    border-radius: 5px;
+    padding: 3px 8px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .loc-list { list-style: none; display: grid; gap: 6px; margin-top: 6px; }
+  .loc-item {
+    background: #fffdf8;
+    border: 1px solid #dfd7c7;
+    border-radius: 7px;
+    padding: 7px 10px;
+    font-size: 12.4px;
+  }
+  .loc-top { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+  .loc-name { font-weight: 700; color: var(--ink); }
+  .loc-ref {
+    font-size: 10.8px;
+    font-weight: 700;
+    color: #fff;
+    background: var(--teal);
+    padding: 1px 6px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .loc-desc { font-size: 11.6px; color: #546472; margin-top: 2px; }
+
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99;
+    background: rgba(11, 15, 20, 0.94);
+    padding: 20px;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 96vw; max-height: 88vh; border-radius: 6px; }
+  .lb-bar { display: flex; gap: 12px; align-items: center; color: #d0dce6; font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="eyebrow">bros d20 · Черноморозье и окрестности · Версия 2 (Крупный масштаб ~32 × 22 км)</div>
+    <h1>Черноморозье и окрестности</h1>
+    <p class="subtitle">
+      Сверху обрезано по Хвойный Мыс (Зелёный Мыс), за счёт чего масштаб вырос в ~1,5 раза по линейке (>2× по площади): внутри города читаются Приморская Аллея, Парковый Пруд, Старая Площадь и три главных проезда — при этом сохранены Санный тракт, Большой Мост, Форт Каменный Двор, Скальный Прижим и Горбатый Мост.
+    </p>
+  </div>
+  <div class="header-right">
+    <a class="v1-link" href="../index.html">← Версия 1 (обзор до Петры)</a>
+    <div class="keys"><kbd>1</kbd> Игрокам · <kbd>2</kbd> Мастерам · <kbd>3</kbd> Сверка · <kbd>4</kbd> Рельеф · <kbd>F</kbd> Лупа</div>
+  </div>
+</header>
+
+<main>
+  <section class="viewer-box">
+    <div class="toolbar">
+      <div class="tabs">
+        <button class="tab active" data-mode="players">1. Игрокам (без спойлеров)</button>
+        <button class="tab" data-mode="gm">2. Мастерам (2 ГМ)</button>
+        <button class="tab" data-mode="ref">3. Сверка с Батуми–Гонио</button>
+        <button class="tab" data-mode="blueprint">4. Рельеф без подписей</button>
+      </div>
+      <div class="zoom-bar">
+        <button class="zbtn" id="z-out">−</button>
+        <span id="z-val" style="min-width:44px;text-align:center;font-size:12.5px;font-weight:700;">100%</span>
+        <button class="zbtn" id="z-in">+</button>
+        <button class="zbtn" id="z-reset">↺</button>
+        <button class="zbtn zbtn-gold" id="btn-fs">Во весь экран</button>
+      </div>
+    </div>
+
+    <div class="stage" id="stage">
+      <img id="map-img" src="winter-closeup-players.png" alt="Крупномасштабная схема Черноморозья и окрестностей v2">
+    </div>
+
+    <div class="actions">
+      <div class="caption" id="caption">
+        <strong>Слой игроков (v2):</strong> крупная сетка улиц Черноморозья, Санный тракт, Большой Мост, квадратный форт и Скальный Прижим.
+      </div>
+      <div class="links">
+        <a class="link-btn" id="lnk-png" href="winter-closeup-players.png" target="_blank">PNG (3200×2262) ↗</a>
+        <a class="link-btn primary" id="lnk-pdf" href="winter-closeup-players.pdf" target="_blank">Печать / PDF A4 ↗</a>
+        <a class="link-btn" id="lnk-html" href="winter-closeup-players.html" target="_blank">Векторный лист ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <h2>Что появилось в v2 (улицы города)</h2>
+    <div class="kept-pill">✓ Сохраняем название: «Санный тракт»</div>
+    <p>За счёт обрезки северного хвоста (выше Зелёного Мыса) Черноморозье стало достаточно крупным, чтобы различать ключевые улицы и кварталы прямо на региональной карте:</p>
+
+    <ul class="loc-list">
+      <li class="loc-item">
+        <div class="loc-top"><span class="loc-name">Приморская Аллея</span><span class="loc-ref">Батумский бульвар</span></div>
+        <div class="loc-desc">Зелёно-снежная прогулочная полоса вдоль моря от маяка на мысу мимо пруда к южным окраинам.</div>
+      </li>
+      <li class="loc-item">
+        <div class="loc-top"><span class="loc-name">Парковый Пруд</span><span class="loc-ref">оз. Нуригель</span></div>
+        <div class="loc-desc">Замёрзший овальный пруд в роще сразу за аллеей — отличный ориентир для «своих».</div>
+      </li>
+      <li class="loc-item">
+        <div class="loc-top"><span class="loc-name">Старая Площадь и Маяк</span><span class="loc-ref">Пл. Европы · Маяк</span></div>
+        <div class="loc-desc">Ратушный квартал Старого мыса (зона мэра) и маяк на кончике крюка.</div>
+      </li>
+      <li class="loc-item">
+        <div class="loc-top"><span class="loc-name">Торговая · Трактовая · Обозная</span><span class="loc-ref">Горгиладзе · Чавчавадзе · Абусеридзе</span></div>
+        <div class="loc-desc">Три параллельных проезда с поперечными переулками, выводящие на юг прямо на <strong>Санный тракт</strong>.</div>
+      </li>
+      <li class="loc-item">
+        <div class="loc-top"><span class="loc-name">Крючья Гавань</span><span class="loc-ref">Бухта и порт</span></div>
+        <div class="loc-desc">Порт Черноморозья. У Вмёрзшего Причала заканчивается Санный тракт. Во льду стоят три парусника.</div>
+      </li>
+    </ul>
+
+    <h3>Юг и горы на том же листе</h3>
+    <ul class="loc-list">
+      <li class="loc-item">
+        <div class="loc-top"><span class="loc-name">Санный тракт и Большой Мост</span><span class="loc-ref">Чорохи</span></div>
+        <div class="loc-desc">От моста дорога идёт в город по Бульвару, огибает ярмарку и ведёт мимо трактира к Вмёрзшему Причалу.</div>
+      </li>
+      <li class="loc-item">
+        <div class="loc-top"><span class="loc-name">Форт Каменный Двор</span><span class="loc-ref">Крепость Гонио</span></div>
+        <div class="loc-desc">Крупный прямоугольный контур с 10 башнями у подножия гор.</div>
+      </li>
+      <li class="loc-item">
+        <div class="loc-top"><span class="loc-name">Скальный Прижим · Горбатый Мост</span><span class="loc-ref">Сарпи · Махо</span></div>
+        <div class="loc-desc">Южное бутылочное горлышко для захода банды и каменный арочный мост в ущелье.</div>
+      </li>
+    </ul>
+  </aside>
+</main>
+
+<div class="lightbox" id="lightbox">
+  <img id="lb-img" src="winter-closeup-players.png" alt="Увеличенная карта v2">
+  <div class="lb-bar">
+    <span id="lb-title">Черноморозье и окрестности v2</span>
+    <button class="zbtn" id="lb-close">Закрыть (Esc)</button>
+  </div>
+</div>
+
+<script>
+const MODES = {
+  players: {
+    img: "winter-closeup-players.png",
+    pdf: "winter-closeup-players.pdf",
+    html: "winter-closeup-players.html",
+    caption: "<strong>Слой игроков (v2):</strong> крупная сетка улиц Черноморозья, Санный тракт, Большой Мост, квадратный форт и Скальный Прижим."
+  },
+  gm: {
+    img: "winter-closeup-gm.png",
+    pdf: "winter-closeup-gm.pdf",
+    html: "winter-closeup-gm.html",
+    caption: "<strong>Слой для 2 Мастеров (v2):</strong> ход каравана по Санному тракту до Крючьей Гавани, старт на Старой площади, зоны мэра и мафии внутри города, тайник на Хвойном Мысу."
+  },
+  ref: {
+    img: "winter-closeup-ref-rendered.png",
+    pdf: null,
+    html: "winter-closeup-ref-rendered.html",
+    caption: "<strong>Сверка v2 с Батуми–Гонио:</strong> бирюзовые подписи показывают соответствие и главных улиц города, и всех окрестностей."
+  },
+  blueprint: {
+    img: "winter-closeup-blueprint-rendered.png",
+    pdf: null,
+    html: null,
+    caption: "<strong>Чистая основа v2 без подписей:</strong> готовая заготовка с уличной сеткой под будущую покраску."
+  }
+};
+
+let zoom = 1, panX = 0, panY = 0, dragging = false, sx = 0, sy = 0;
+const img = document.getElementById("map-img");
+const stage = document.getElementById("stage");
+const zVal = document.getElementById("z-val");
+const cap = document.getElementById("caption");
+const lnkPng = document.getElementById("lnk-png");
+const lnkPdf = document.getElementById("lnk-pdf");
+const lnkHtml = document.getElementById("lnk-html");
+const lb = document.getElementById("lightbox");
+const lbImg = document.getElementById("lb-img");
+const lbTitle = document.getElementById("lb-title");
+
+function applyTransform() { img.style.transform = `translate(${panX}px, ${panY}px) scale(${zoom})`; zVal.textContent = Math.round(zoom * 100) + "%"; }
+function resetZoom() { zoom = 1; panX = 0; panY = 0; applyTransform(); }
+function setMode(m) {
+  const d = MODES[m];
+  img.src = d.img;
+  lbImg.src = d.img;
+  cap.innerHTML = d.caption;
+  lnkPng.href = d.img;
+  lnkPdf.style.display = d.pdf ? "inline-block" : "none";
+  if (d.pdf) lnkPdf.href = d.pdf;
+  lnkHtml.style.display = d.html ? "inline-block" : "none";
+  if (d.html) lnkHtml.href = d.html;
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.mode === m));
+  lbTitle.textContent = document.querySelector(`.tab[data-mode="${m}"]`).textContent;
+}
+document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => setMode(b.dataset.mode)));
+document.getElementById("z-in").addEventListener("click", () => { zoom = Math.min(3.5, zoom + 0.3); applyTransform(); });
+document.getElementById("z-out").addEventListener("click", () => { zoom = Math.max(1, zoom - 0.3); if (zoom === 1) { panX = 0; panY = 0; } applyTransform(); });
+document.getElementById("z-reset").addEventListener("click", resetZoom);
+document.getElementById("btn-fs").addEventListener("click", () => lb.classList.add("open"));
+document.getElementById("lb-close").addEventListener("click", () => lb.classList.remove("open"));
+lb.addEventListener("click", e => { if (e.target === lb) lb.classList.remove("open"); });
+stage.addEventListener("wheel", e => {
+  e.preventDefault();
+  zoom = Math.max(1, Math.min(3.5, zoom + (e.deltaY < 0 ? 0.18 : -0.18)));
+  if (zoom === 1) { panX = 0; panY = 0; }
+  applyTransform();
+}, { passive: false });
+stage.addEventListener("mousedown", e => { if (zoom <= 1) return; dragging = true; stage.classList.add("dragging"); sx = e.clientX - panX; sy = e.clientY - panY; });
+window.addEventListener("mouseup", () => { dragging = false; stage.classList.remove("dragging"); });
+window.addEventListener("mousemove", e => { if (!dragging) return; panX = e.clientX - sx; panY = e.clientY - sy; applyTransform(); });
+window.addEventListener("keydown", e => {
+  if (e.key === "1") setMode("players");
+  if (e.key === "2") setMode("gm");
+  if (e.key === "3") setMode("ref");
+  if (e.key === "4") setMode("blueprint");
+  if (e.key.toLowerCase() === "f") lb.classList.toggle("open");
+  if (e.key === "Escape") lb.classList.remove("open");
+});
+</script>
+</body>
+</html>

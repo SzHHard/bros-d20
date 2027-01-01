@@ -1,0 +1,6 @@
+/* Уведомления не закрывают кнопки редактора. */
+.sys-toast.visible { pointer-events:none }
+.drawer.open ~ .toast-stack { display:none }
+@media print {
+  .hero-sheet { zoom:0.92 }
+}

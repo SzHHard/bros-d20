@@ -1,0 +1,167 @@
+<div id="book" style="--faces:url(@@faces@@)">
+  <header class="mast">
+    <div class="bound mast-in">
+      <a class="mark" href="#home"><i data-i="rose"></i>@@title@@</a>
+      <nav class="chapters" aria-label="Книга Мастера">
+        <a href="#home"><i data-i="home"></i>Обзор</a>
+        <a href="#story"><i data-i="book"></i>Сценарий</a>
+        <a href="#characters"><i data-i="party"></i>Персонажи</a>
+        <a href="#map"><i data-i="map"></i>Карта</a>
+        <a href="#rules"><i data-i="scroll"></i>Правила</a>
+      </nav>
+      <div class="tools">
+        <button class="quiet" id="toolsBtn" data-modal="table" title="Кубики, время и монеты" aria-label="Игровой стол"><i data-i="die"></i></button>
+        <button class="quiet" data-modal="notes" title="Заметки Мастеров" aria-label="Заметки"><i data-i="feather"></i><span>Заметки</span></button>
+        <button class="quiet" id="light" aria-label="Сменить тему" title="Сменить тему"></button>
+      </div>
+    </div>
+  </header>
+  <nav id="characterNav" aria-label="Группы персонажей" hidden>
+    <div class="bound">
+      <a href="#heroes" data-group="heroes"><i data-i="shield"></i>Отряд героев</a>
+      <a href="#characters/residents" data-group="residents"><i data-i="home"></i>Жители Черноморозья</a>
+      <a href="#characters/guests" data-group="guests"><i data-i="masks"></i>Последние гости</a>
+    </div>
+  </nav>
+  <main class="bound pages" id="pages">
+    <section id="home" hidden>
+      <div class="cover" style="--art:url(@@cover@@)">
+        <div class="cover-copy">
+          <div class="cap"><i data-i="snow"></i> Новогодняя игра &nbsp;·&nbsp; 2026–2027</div>
+          <h1>@@title@@</h1>
+          <div class="specs"><span><i data-i="party"></i><button type="button" id="partySize" data-modal="prep" title="Выбрать состав на вечер">6 игроков</button></span><span><i data-i="crown"></i>2 Мастера</span><span><i data-i="clock"></i>до 2 часов</span></div>
+          <div class="row">
+            <button id="begin" class="btn gold"><i data-i="play"></i><span>Начать игру</span></button>
+            <button class="btn glass" data-modal="prep"><i data-i="list"></i>Подготовка</button>
+            <button class="btn glass" data-modal="pack"><i data-i="print"></i>Для печати</button>
+          </div>
+        </div>
+      </div>
+      <div class="heading">
+        <h2>Отряд героев</h2><span class="ornament"></span>
+        <a class="textlink party-stories" href="#heroes/fyi" title="Истории героев после знакомства"><i data-i="coin"></i>FYI</a>
+        <button class="textlink" id="allHeroes">Доска отряда <i data-i="arrow"></i></button>
+      </div>
+      <div id="roster"></div>
+      <div class="spread">
+        <article class="folio hook">
+          <div class="cap"><i data-i="book"></i> Завязка</div>
+          <h2>Вам как обычно?</h2>
+          <p>Вы впервые в этом городе. Стража уступает вам дорогу, торговец спешит расплатиться за год вперёд, а трактирщик уже накрывает ваш любимый столик.</p>
+          <blockquote>— Простите, а как у вас обычно?</blockquote>
+          <div class="row hook-links">
+            <a href="#characters/residents" class="textlink">Жители Черноморозья <i data-i="arrow"></i></a>
+            <a href="#characters/guests" class="textlink">Последние гости <i data-i="arrow"></i></a>
+          </div>
+          <div class="prosha" role="img" aria-label="Проша, хозяин трактира" title="Проша, хозяин трактира"></div>
+        </article>
+        <aside class="panel desk" id="desk"></aside>
+      </div>
+      <div class="heading"><h2>Ход приключения</h2><span class="ornament"></span><a href="#story" class="textlink">К сценарию <i data-i="arrow"></i></a></div>
+      <div id="acts"></div>
+      <footer class="foot"><span>Книга Мастера · Авторская версия для прогона</span><button class="textlink" data-modal="session">Управление партией <i data-i="settings"></i></button></footer>
+    </section>
+    <section id="residents" class="directory" hidden></section>
+    <section id="guests" class="directory" hidden></section>
+    <section id="story" hidden>
+      <div class="subbar">
+        <h1>Сценарий</h1>
+        <div class="row">
+          <button class="btn" data-modal="cast"><i data-i="party"></i>Лица</button>
+          <button class="btn" data-modal="clues"><i data-i="letter"></i>Улики</button>
+          <button class="btn" data-modal="printing" title="Печать сценария" aria-label="Печать сценария"><i data-i="print"></i></button>
+        </div>
+      </div>
+      <div class="scene-layout">
+        <aside class="rail">
+          <nav class="panel" id="toc" aria-label="Сцены"></nav>
+          <select id="sceneSelect" aria-label="Выбрать сцену"></select>
+          <div class="panel desk" id="mini"></div>
+          <button class="textlink" data-modal="prep"><i data-i="list"></i>Памятка Мастерам</button>
+        </aside>
+        <article class="folio scene" id="scene"></article>
+      </div>
+    </section>
+    <section id="map" hidden>
+      <div class="subbar">
+        <div class="row map-head">
+          <h1 id="mapTitle">@@map_title@@</h1>
+          <div class="seg" role="group" aria-label="Выбор карты">
+            <button class="seg-btn active" type="button" data-atlas="fair">Ярмарка</button>
+            <button class="seg-btn" type="button" data-atlas="city" disabled><svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="8" width="12" height="10" rx="2"/><path d="M6 8V6a4 4 0 0 1 8 0v2"/></svg>Город</button>
+          </div>
+        </div>
+        <div class="row">
+          <div class="seg" role="group" aria-label="Версия карты"><button class="seg-btn active" data-layer="players">Игрокам</button><button class="seg-btn" data-layer="gm"><i data-i="book"></i>Мастерам</button></div>
+          <button class="btn" type="button" id="mapFit" aria-label="Показать карту целиком" title="Показать карту целиком" aria-pressed="false" hidden><i data-i="expand"></i></button>
+          <button class="btn" data-print title="Печать текущего слоя" aria-label="Печать карты"><i data-i="print"></i></button>
+        </div>
+      </div>
+      <div id="mapAccess" class="panel" hidden>
+        <span id="mapAccessText"></span>
+        <button type="button" class="btn" id="toggleCity"></button>
+      </div>
+      <div class="map-layout">
+        <div class="map-sheet">
+        <article class="map-frame panel">
+          <div id="pan" tabindex="0" aria-label="Перетаскивайте карту или выберите место из списка"><div id="drawing"></div></div>
+          <div class="row zoom">
+            <button class="btn" id="mapDownload" title="Скачать карту игроков без спойлеров" aria-label="Скачать чистую карту"><i data-i="download"></i> Игрокам</button>
+            <span id="fairGuide" hidden></span>
+            <button class="btn" data-zoom="-1" aria-label="Отдалить">−</button>
+            <button class="btn" data-zoom="0" id="zoomValue" title="Показать всю карту">100%</button>
+            <button class="btn" data-zoom="1" aria-label="Приблизить">+</button>
+          </div>
+        </article>
+        <div id="fairFloat" hidden>
+          <aside id="fairCard" tabindex="-1" aria-labelledby="fairName"></aside>
+        </div>
+        <div class="map-time panel" id="mapTime" hidden>
+          <label for="caravanTime">Игровое время <output id="caravanClock" for="caravanTime"></output></label>
+          <input type="range" id="caravanTime" step="1" aria-label="Игровое время на Санном тракте">
+          <span id="caravanPlace"></span>
+        </div>
+        </div>
+        <aside class="panel" id="places"></aside>
+      </div>
+      <div id="roadMap" hidden></div>
+      <a class="textlink return" href="#story"><i data-i="back"></i>Вернуться к сцене</a>
+    </section>
+    <section id="rules" hidden>
+      <div class="subbar"><h1>Правила за столом</h1><div class="row"><button class="btn" data-modal="table"><i data-i="die"></i>Кубики</button><button class="btn" data-print title="Печать памятки" aria-label="Печать памятки"><i data-i="print"></i></button></div></div>
+      <article class="folio rules">
+        <div class="rule-lead"><i data-i="die"></i><h2>d20 + характеристика ≥ сложность</h2><p>Бросай, если есть риск и у провала будут последствия. При равенстве чисел получилось!</p></div>
+        <div class="ladder"><span><b>8</b>Легко</span><span><b>12</b>Обычно</span><span><b>15</b>Сложно</span><span><b>18</b>На грани</span><span><b>20+</b>Почти чудо</span></div>
+        <div class="cols">
+          <section><h3>Проверки</h3>
+            <p><b>Преимущество.</b> Брось два d20, возьми больший. При Помехе возьми меньший. Вместе они отменяются. Даже с двумя помощниками максимум два кубика. Назовите нужное число до броска и дайте Тратате секунду.</p>
+            <p><b>20 на кубике.</b> Триумф! В бою попадание, бросай кубики урона дважды, бонус прибавь один раз.</p>
+            <p><b>1 на кубике.</b> Промах и неприятность. Реши, как от неё станет интереснее. Улику всё равно можно найти.</p>
+            <h3>Шесть характеристик</h3>
+            <dl class="stats-key"><dt>СИЛ</dt><dd>Поднять, проломить, схватить</dd><dt>ЛОВ</dt><dd>Ускользнуть, попасть, спрятаться</dd><dt>ВЫН</dt><dd>Пережить яд, мороз и застолье</dd><dt>ИНТ</dt><dd>Вспомнить, рассчитать, колдовать</dd><dt>МУД</dt><dd>Заметить, почувствовать подвох</dd><dt>ХАР</dt><dd>Убедить, соврать, напугать</dd></dl>
+            <h3>Общий котёл</h3>
+            <p>На старте котёл <b>пуст</b>. Прибавляйте по одной за находчивость, отыгрыш и подвиги. Если кто-то вытащил в сцену тихого друга, это тоже подвиг.</p>
+            <p>На переброс неудачного d20. <b>1 монета за попытку.</b> Второй результат окончательный. Ещё монетами платят за «Ресет» Минимакса, 2, 4 или 7. Попросить его может любой герой, если согласна вся команда. Остаток принесёт угощение всей компании после игры.</p>
+          </section>
+          <section><h3>Бой за минуту</h3>
+            <p><b>Инициатива.</b> От большего d20 + ЛОВ к меньшему. При равенстве выше ЛОВ, дальше решите жребием. Можно отложить действие до сигнала в этом раунде.</p>
+            <p><b>В свой ход</b> переместись и сделай одно дело. Атакуй, выпей зелье, примени приём или помоги другу получить Преимущество. Слова и мелочи бесплатны.</p>
+            <p><b>Плен.</b> Сначала удержи цель. Друг рядом может связать её своим действием. Если цель ходит раньше, она может потратить действие на освобождение. Проверка Силы, нужно 12 или больше.</p>
+            <p><b>Атака.</b> Прибавь к d20 характеристику, которая указана в приёме. Вышло не меньше брони врага (КБ) — брось урон. Вычти его из здоровья (ХП). При спасброске против эффекта Мастер называет характеристику и число, которое нужно набрать.</p>
+            <p><b>Урон на ходу.</b> Кулак d4, стул d6, меч d8, топор d10, огромная секира d12. Приём «раз за сцену» возвращается в новой сцене. Козырь — раз за игру.</p>
+            <h3>Если ХП упали до нуля</h3>
+            <p>Герой падает и сам уже не встанет. Кубик за него не бросаем, ход он пропускает.</p>
+            <p><b>Поднять может только другой игрок.</b> Подойди и потрать действие, бросок не нужен. Друг встаёт с 1 ХП. Зелье и лечение поднимают сразу с теми ХП, которые вернули.</p>
+          </section>
+        </div>
+      </article>
+    </section>
+  </main>
+  <dialog id="contactViewer" aria-label="Портрет персонажа">
+    <button type="button" class="quiet" aria-label="Закрыть портрет" autofocus><i data-i="x"></i></button>
+  </dialog>
+  <dialog id="popup" aria-labelledby="popupTitle">
+    <div class="pop-head"><h2 id="popupTitle"></h2><button class="quiet" id="dismiss" aria-label="Закрыть"><i data-i="x"></i></button></div>
+    <div id="popBody"></div>
+  </dialog>
+</div>
